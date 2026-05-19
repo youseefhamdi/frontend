@@ -1,0 +1,1150 @@
+/* ================================================================
+   CELESTIAL SANCTUARY — Agency-Tier Premium Experience
+   Canvas constellation, ECG heartbeat borders, character reveals,
+   holographic sheen, magnetic cursor, film grain.
+   No dependencies. Pure React + Canvas + CSS.
+   ================================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&display=swap");
+
+.motivationRoot {
+  --void: #010104;
+  --void-mid: #03030a;
+  --void-light: #060613;
+  --surface-1: rgba(255, 255, 255, 0.022);
+  --surface-2: rgba(255, 255, 255, 0.035);
+  --surface-3: rgba(255, 255, 255, 0.05);
+  --edge: rgba(255, 255, 255, 0.04);
+  --edge-hover: rgba(255, 255, 255, 0.1);
+  --text-1: #f0f4f8;
+  --text-2: #8899aa;
+  --text-3: #445566;
+  --cyan: #5eead4;
+  --cyan-dim: rgba(94, 234, 212, 0.12);
+  --cyan-glow: rgba(94, 234, 212, 0.28);
+  --violet: #a78bfa;
+  --violet-dim: rgba(167, 139, 250, 0.1);
+  --violet-glow: rgba(167, 139, 250, 0.2);
+  --gold: #fbbf24;
+  --gold-dim: rgba(251, 191, 36, 0.1);
+  --gold-glow: rgba(251, 191, 36, 0.22);
+  --rose: #fb7185;
+  --rose-dim: rgba(251, 113, 133, 0.08);
+  --ecg-period: 0.84s;
+  --font-arabic: "Amiri", "Noto Kufi Arabic", "Scheherazade New", serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.62, 0.05, 0.01, 0.99);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  position: relative;
+  min-height: 100%;
+  background: var(--void);
+  color: var(--text-2);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: none;
+}
+
+/* ---- Custom Cursor System ---- */
+.cursorDot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 20px var(--cyan-glow), 0 0 40px var(--cyan-dim);
+  pointer-events: none;
+  z-index: 99999;
+  mix-blend-mode: screen;
+  will-change: transform;
+  transition: width 0.25s var(--ease-out-expo), height 0.25s var(--ease-out-expo), background 0.25s ease;
+}
+
+.cursorRing {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+  pointer-events: none;
+  z-index: 99998;
+  mix-blend-mode: screen;
+  will-change: transform;
+  transition: width 0.35s var(--ease-out-expo), height 0.35s var(--ease-out-expo), border-color 0.35s ease;
+}
+
+.cursorDot.hovering {
+  width: 48px;
+  height: 48px;
+  background: rgba(94, 234, 212, 0.08);
+  border: 1px solid rgba(94, 234, 212, 0.3);
+  backdrop-filter: blur(2px);
+}
+
+.cursorRing.hovering {
+  width: 64px;
+  height: 64px;
+  border-color: rgba(94, 234, 212, 0.1);
+}
+
+/* ---- Canvas Constellation Layer ---- */
+.constellationCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ---- Ambient Mesh Gradient ---- */
+.meshBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.meshBg::before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background:
+    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(94, 234, 212, 0.06) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(167, 139, 250, 0.04) 0%, transparent 55%),
+    radial-gradient(ellipse 55% 45% at 50% 80%, rgba(251, 191, 36, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 40% 40% at 70% 60%, rgba(251, 113, 133, 0.03) 0%, transparent 45%);
+  animation: meshDrift 25s ease-in-out infinite;
+}
+
+.meshBg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg at 50% 50%,
+    rgba(94, 234, 212, 0.015) 0deg,
+    rgba(167, 139, 250, 0.01) 90deg,
+    rgba(251, 191, 36, 0.012) 180deg,
+    rgba(251, 113, 133, 0.008) 270deg,
+    rgba(94, 234, 212, 0.015) 360deg
+  );
+  animation: meshRotate 60s linear infinite;
+}
+
+@keyframes meshDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(3%, -2%) scale(1.03); }
+  66% { transform: translate(-2%, 3%) scale(0.98); }
+}
+
+@keyframes meshRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Film Grain Overlay ---- */
+.grainOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-size: 200px;
+  animation: grainShift 0.5s steps(4) infinite;
+}
+
+@keyframes grainShift {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, -1%); }
+  50% { transform: translate(1%, 2%); }
+  75% { transform: translate(-1%, 1%); }
+}
+
+/* ---- Content Wrapper ---- */
+.contentWrapper {
+  position: relative;
+  z-index: 10;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 48px 24px 120px;
+}
+
+@media (min-width: 768px) {
+  .contentWrapper {
+    padding: 72px 48px 160px;
+  }
+}
+
+/* ================================================================
+   ECG REALISTIC HEARTBEAT BORDER SYSTEM
+   Normal sinus rhythm at 72 BPM (period 0.84s)
+   P-QRS-T waveform mapped to glow intensity
+   ================================================================ */
+
+/* Realistic ECG glow pulse shadow */
+@keyframes ecgGlow {
+  /* Baseline */
+  0%, 6%   { box-shadow: 0 0 0 0 rgba(94,234,212,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+  /* P wave */
+  7%       { box-shadow: 0 0 8px 0 rgba(94,234,212,0.06), inset 0 1px 1px rgba(255,255,255,0.03); }
+  10%      { box-shadow: 0 0 12px 0 rgba(94,234,212,0.10), inset 0 1px 1px rgba(255,255,255,0.03); }
+  12%      { box-shadow: 0 0 8px 0 rgba(94,234,212,0.06), inset 0 1px 1px rgba(255,255,255,0.03); }
+  /* PR segment */
+  13%, 21% { box-shadow: 0 0 0 0 rgba(94,234,212,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+  /* Q dip */
+  22%      { box-shadow: 0 0 4px 0 rgba(94,234,212,0.03), inset 0 1px 1px rgba(255,255,255,0.03); }
+  /* R spike */
+  24%      { box-shadow: 0 0 40px 4px rgba(94,234,212,0.25), 0 0 80px 8px rgba(94,234,212,0.12), inset 0 1px 1px rgba(255,255,255,0.05); }
+  26%      { box-shadow: 0 0 60px 6px rgba(94,234,212,0.40), 0 0 120px 12px rgba(94,234,212,0.18), inset 0 1px 1px rgba(255,255,255,0.06); }
+  27%      { box-shadow: 0 0 50px 5px rgba(94,234,212,0.30), 0 0 100px 10px rgba(94,234,212,0.14), inset 0 1px 1px rgba(255,255,255,0.05); }
+  /* S dip */
+  29%      { box-shadow: 0 0 6px 0 rgba(94,234,212,0.04), inset 0 1px 1px rgba(255,255,255,0.03); }
+  /* ST segment */
+  30%, 38% { box-shadow: 0 0 0 0 rgba(94,234,212,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+  /* T wave */
+  40%      { box-shadow: 0 0 10px 0 rgba(94,234,212,0.08), inset 0 1px 1px rgba(255,255,255,0.03); }
+  50%      { box-shadow: 0 0 24px 2px rgba(94,234,212,0.16), 0 0 48px 4px rgba(94,234,212,0.08), inset 0 1px 1px rgba(255,255,255,0.04); }
+  55%      { box-shadow: 0 0 12px 0 rgba(94,234,212,0.10), inset 0 1px 1px rgba(255,255,255,0.03); }
+  /* Baseline */
+  58%, 100%{ box-shadow: 0 0 0 0 rgba(94,234,212,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+}
+
+@keyframes ecgGlowGold {
+  0%, 6%   { box-shadow: 0 0 0 0 rgba(251,191,36,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+  7%       { box-shadow: 0 0 8px 0 rgba(251,191,36,0.05), inset 0 1px 1px rgba(255,255,255,0.03); }
+  10%      { box-shadow: 0 0 12px 0 rgba(251,191,36,0.08), inset 0 1px 1px rgba(255,255,255,0.03); }
+  12%      { box-shadow: 0 0 8px 0 rgba(251,191,36,0.05), inset 0 1px 1px rgba(255,255,255,0.03); }
+  13%, 21% { box-shadow: 0 0 0 0 rgba(251,191,36,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+  22%      { box-shadow: 0 0 4px 0 rgba(251,191,36,0.02), inset 0 1px 1px rgba(255,255,255,0.03); }
+  24%      { box-shadow: 0 0 40px 4px rgba(251,191,36,0.20), 0 0 80px 8px rgba(251,191,36,0.10), inset 0 1px 1px rgba(255,255,255,0.05); }
+  26%      { box-shadow: 0 0 60px 6px rgba(251,191,36,0.32), 0 0 120px 12px rgba(251,191,36,0.14), inset 0 1px 1px rgba(255,255,255,0.06); }
+  27%      { box-shadow: 0 0 50px 5px rgba(251,191,36,0.24), 0 0 100px 10px rgba(251,191,36,0.11), inset 0 1px 1px rgba(255,255,255,0.05); }
+  29%      { box-shadow: 0 0 6px 0 rgba(251,191,36,0.03), inset 0 1px 1px rgba(255,255,255,0.03); }
+  30%, 38% { box-shadow: 0 0 0 0 rgba(251,191,36,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+  40%      { box-shadow: 0 0 10px 0 rgba(251,191,36,0.06), inset 0 1px 1px rgba(255,255,255,0.03); }
+  50%      { box-shadow: 0 0 24px 2px rgba(251,191,36,0.13), 0 0 48px 4px rgba(251,191,36,0.06), inset 0 1px 1px rgba(255,255,255,0.04); }
+  55%      { box-shadow: 0 0 12px 0 rgba(251,191,36,0.08), inset 0 1px 1px rgba(255,255,255,0.03); }
+  58%, 100%{ box-shadow: 0 0 0 0 rgba(251,191,36,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+}
+
+@keyframes ecgGlowViolet {
+  0%, 6%   { box-shadow: 0 0 0 0 rgba(167,139,250,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+  7%       { box-shadow: 0 0 8px 0 rgba(167,139,250,0.05), inset 0 1px 1px rgba(255,255,255,0.03); }
+  10%      { box-shadow: 0 0 12px 0 rgba(167,139,250,0.08), inset 0 1px 1px rgba(255,255,255,0.03); }
+  12%      { box-shadow: 0 0 8px 0 rgba(167,139,250,0.05), inset 0 1px 1px rgba(255,255,255,0.03); }
+  13%, 21% { box-shadow: 0 0 0 0 rgba(167,139,250,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+  22%      { box-shadow: 0 0 4px 0 rgba(167,139,250,0.02), inset 0 1px 1px rgba(255,255,255,0.03); }
+  24%      { box-shadow: 0 0 40px 4px rgba(167,139,250,0.20), 0 0 80px 8px rgba(167,139,250,0.10), inset 0 1px 1px rgba(255,255,255,0.05); }
+  26%      { box-shadow: 0 0 60px 6px rgba(167,139,250,0.32), 0 0 120px 12px rgba(167,139,250,0.14), inset 0 1px 1px rgba(255,255,255,0.06); }
+  27%      { box-shadow: 0 0 50px 5px rgba(167,139,250,0.24), 0 0 100px 10px rgba(167,139,250,0.11), inset 0 1px 1px rgba(255,255,255,0.05); }
+  29%      { box-shadow: 0 0 6px 0 rgba(167,139,250,0.03), inset 0 1px 1px rgba(255,255,255,0.03); }
+  30%, 38% { box-shadow: 0 0 0 0 rgba(167,139,250,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+  40%      { box-shadow: 0 0 10px 0 rgba(167,139,250,0.06), inset 0 1px 1px rgba(255,255,255,0.03); }
+  50%      { box-shadow: 0 0 24px 2px rgba(167,139,250,0.13), 0 0 48px 4px rgba(167,139,250,0.06), inset 0 1px 1px rgba(255,255,255,0.04); }
+  55%      { box-shadow: 0 0 12px 0 rgba(167,139,250,0.08), inset 0 1px 1px rgba(255,255,255,0.03); }
+  58%, 100%{ box-shadow: 0 0 0 0 rgba(167,139,250,0), inset 0 1px 1px rgba(255,255,255,0.03); }
+}
+
+/* ECG glowing border tracer traveling around card edge */
+.ecgTracer {
+  position: absolute;
+  inset: -3px;
+  width: calc(100% + 6px);
+  height: calc(100% + 6px);
+  pointer-events: none;
+  z-index: 5;
+  overflow: visible;
+  border-radius: 35px;
+}
+
+.ecgTracerRect {
+  fill: none;
+  stroke: url(#ecgGradient-cyan);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.7;
+  filter: drop-shadow(0 0 6px var(--cyan-glow));
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  x: 1;
+  y: 1;
+}
+
+.ecgTracerFill {
+  fill: none;
+  stroke: var(--cyan);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 6 14;
+  opacity: 0.5;
+  filter: drop-shadow(0 0 8px var(--cyan-glow));
+  animation: ecgTravel var(--ecg-period) linear infinite;
+  width: calc(100% - 2px);
+  height: calc(100% - 2px);
+  x: 1;
+  y: 1;
+}
+
+.ecgTracerGold .ecgTracerFill {
+  stroke: var(--gold);
+  filter: drop-shadow(0 0 8px var(--gold-glow));
+}
+
+.ecgTracerGold .ecgTracerRect {
+  stroke: url(#ecgGradient-gold);
+}
+
+.ecgTracerViolet .ecgTracerFill {
+  stroke: var(--violet);
+  filter: drop-shadow(0 0 8px var(--violet-glow));
+}
+
+.ecgTracerViolet .ecgTracerRect {
+  stroke: url(#ecgGradient-violet);
+}
+
+@keyframes ecgTravel {
+  0%   { stroke-dashoffset: 0; opacity: 0.5; }
+  22%  { stroke-dashoffset: -18; opacity: 0.5; }
+  24%  { stroke-dashoffset: -22; opacity: 0.9; filter: drop-shadow(0 0 12px currentColor); }
+  26%  { stroke-dashoffset: -28; opacity: 1; filter: drop-shadow(0 0 18px currentColor); }
+  28%  { stroke-dashoffset: -34; opacity: 0.9; filter: drop-shadow(0 0 12px currentColor); }
+  30%  { stroke-dashoffset: -38; opacity: 0.5; }
+  100% { stroke-dashoffset: -220; opacity: 0.5; }
+}
+
+/* ---- Spotlight Border Card (Premium) ---- */
+.spotlightCard {
+  position: relative;
+  border-radius: 32px;
+  padding: 1px;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, -9999px) var(--mouse-y, -9999px),
+    rgba(255, 255, 255, 0.12),
+    transparent 40%
+  );
+  overflow: hidden;
+  transition: transform 0.4s var(--ease-out-expo);
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+
+.spotlightCardInner {
+  position: relative;
+  background: linear-gradient(165deg, var(--surface-2) 0%, var(--surface-1) 100%);
+  backdrop-filter: blur(32px) saturate(1.4);
+  -webkit-backdrop-filter: blur(32px) saturate(1.4);
+  border-radius: 31px;
+  padding: 40px;
+  overflow: hidden;
+  border: 1px solid var(--edge);
+  transition: border-color 0.4s ease;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 4px 16px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.03);
+}
+
+/* ECG heartbeat applied to inner cards */
+.ecgCard .spotlightCardInner {
+  animation: ecgGlow var(--ecg-period) ease-in-out infinite;
+}
+
+.ecgCardGold .spotlightCardInner {
+  animation: ecgGlowGold var(--ecg-period) ease-in-out infinite;
+}
+
+.ecgCardViolet .spotlightCardInner {
+  animation: ecgGlowViolet var(--ecg-period) ease-in-out infinite;
+}
+
+.spotlightCard:hover .spotlightCardInner {
+  border-color: var(--edge-hover);
+}
+
+/* Inner glass reflection sheen */
+.spotlightCardInner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.015) 45%,
+    rgba(255, 255, 255, 0.03) 50%,
+    rgba(255, 255, 255, 0.015) 55%,
+    transparent 60%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Holographic sheen for featured cards */
+.holoCard .spotlightCardInner::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    transparent 0deg,
+    rgba(94, 234, 212, 0.03) 60deg,
+    rgba(167, 139, 250, 0.03) 120deg,
+    rgba(251, 191, 36, 0.03) 180deg,
+    rgba(251, 113, 133, 0.02) 240deg,
+    rgba(94, 234, 212, 0.03) 300deg,
+    transparent 360deg
+  );
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+  animation: holoSpin 8s linear infinite;
+}
+
+.holoCard:hover .spotlightCardInner::after {
+  opacity: 1;
+}
+
+@keyframes holoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 3D Tilt on hover */
+.tilt-enabled {
+  transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.15s ease-out;
+}
+
+/* ---- Section Header ---- */
+.section {
+  margin-bottom: 96px;
+}
+
+.sectionHeader {
+  margin-bottom: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  opacity: 0.65;
+  position: relative;
+  padding-left: 20px;
+}
+
+.sectionLabel::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  opacity: 0.5;
+  box-shadow: 0 0 12px var(--cyan-glow);
+  animation: dotPulse 3s ease-in-out infinite;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.4; box-shadow: 0 0 8px var(--cyan-glow); }
+  50% { opacity: 0.8; box-shadow: 0 0 20px var(--cyan-glow); }
+}
+
+.sectionTitle {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.8rem, 3.6vw, 2.6rem);
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* ---- Hero ---- */
+.heroSection {
+  margin-bottom: 80px;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.heroCard {
+  text-align: center;
+  padding: 64px 40px;
+  position: relative;
+}
+
+.heroCard::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, var(--cyan-glow), transparent 65%);
+  opacity: 0.25;
+  pointer-events: none;
+  animation: orbPulseSlow 8s ease-in-out infinite;
+}
+
+@keyframes orbPulseSlow {
+  0%, 100% { opacity: 0.2; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.4; transform: translateX(-50%) scale(1.3); }
+}
+
+.heroEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  opacity: 0.7;
+  margin-bottom: 32px;
+  padding: 8px 18px;
+  border-radius: 100px;
+  border: 1px solid rgba(94, 234, 212, 0.12);
+  background: rgba(94, 234, 212, 0.03);
+  position: relative;
+  z-index: 1;
+}
+
+.heroTitle {
+  font-family: var(--font-arabic);
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.45;
+  margin: 0 0 24px 0;
+  position: relative;
+  z-index: 1;
+  min-height: 2em;
+}
+
+.heroSub {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  color: var(--text-2);
+  line-height: 1.9;
+  max-width: 54ch;
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeSlideUp 1.2s var(--ease-out-expo) 1s forwards;
+}
+
+/* ---- Duaa Card ---- */
+.duaaCard {
+  text-align: center;
+  padding: 72px 40px;
+  position: relative;
+}
+
+.duaaCard::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, var(--gold-glow), transparent 60%);
+  opacity: 0.2;
+  pointer-events: none;
+  animation: goldOrbPulse 10s ease-in-out infinite;
+}
+
+@keyframes goldOrbPulse {
+  0%, 100% { opacity: 0.15; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.35; transform: translateX(-50%) scale(1.4); }
+}
+
+.duaaText {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 2.1;
+  margin: 0 0 24px 0;
+  position: relative;
+  z-index: 1;
+}
+
+.duaaCaption {
+  font-size: 13px;
+  color: var(--text-3);
+  position: relative;
+  z-index: 1;
+  opacity: 0;
+  animation: fadeSlideUp 0.8s var(--ease-out-expo) 0.6s forwards;
+}
+
+/* ---- Quran Grid ---- */
+.quranGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+@media (min-width: 768px) {
+  .quranGrid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .quranFeature {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .quranGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .quranFeature {
+    grid-column: span 2;
+  }
+}
+
+.quranCard {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.quranText {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.2rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 2;
+  margin: 0 0 16px 0;
+}
+
+.quranRef {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  opacity: 0.55;
+  margin-bottom: 16px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(94, 234, 212, 0.1);
+  background: rgba(94, 234, 212, 0.03);
+  transition: opacity 0.3s ease;
+}
+
+.spotlightCard:hover .quranRef {
+  opacity: 0.9;
+}
+
+.quranMean {
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.8;
+  margin: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--edge);
+  width: 100%;
+}
+
+/* ---- Hadith ---- */
+.hadithStack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.hadithCard {
+  position: relative;
+  padding: 40px;
+}
+
+.hadithCard::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 40px;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--violet), transparent);
+  opacity: 0.4;
+  border-radius: 1px;
+  transition: width 0.8s var(--ease-out-expo);
+}
+
+.holoCard:hover .hadithCard::after {
+  width: 160px;
+}
+
+.hadithSource {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--violet);
+  opacity: 0.6;
+  margin-bottom: 18px;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(167, 139, 250, 0.1);
+  background: rgba(167, 139, 250, 0.03);
+}
+
+.hadithText {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.95;
+  margin: 0 0 16px 0;
+}
+
+/* ---- Stories ---- */
+.storiesStack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.storyCard {
+  position: relative;
+  padding: 40px;
+}
+
+.storyHeader {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.storyName {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.2rem, 2.2vw, 1.45rem);
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.6;
+}
+
+.storyRole {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.7;
+  padding: 5px 14px;
+  border-radius: 100px;
+  border: 1px solid rgba(251, 191, 36, 0.1);
+  background: rgba(251, 191, 36, 0.03);
+}
+
+.storyText {
+  font-family: var(--font-arabic);
+  font-size: 16px;
+  color: var(--text-2);
+  line-height: 1.95;
+  margin: 0 0 24px 0;
+}
+
+.storyLesson {
+  position: relative;
+  padding: 22px 24px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, var(--surface-3), var(--surface-1));
+  border: 1px solid var(--edge);
+  overflow: hidden;
+}
+
+.storyLesson::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 24px;
+  width: 40px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--cyan), var(--violet), transparent);
+  opacity: 0.5;
+  border-radius: 1px;
+}
+
+.storyLessonLabel {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cyan);
+  opacity: 0.6;
+  margin-bottom: 10px;
+}
+
+.storyLessonText {
+  font-family: var(--font-arabic);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.storiesFooter {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.85;
+  text-align: center;
+  max-width: 66ch;
+  margin: 48px auto 0;
+  padding: 32px 24px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(94, 234, 212, 0.03) 0%, transparent 100%);
+  border-top: 1px solid var(--edge);
+  position: relative;
+}
+
+.storiesFooter::before {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, var(--cyan-dim), transparent 65%);
+  opacity: 0.25;
+  pointer-events: none;
+}
+
+/* ---- Hadith ---- */
+.hadithMean {
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  color: var(--text-2);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* ---- Affirmations ---- */
+.affirmGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 640px) {
+  .affirmGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.affirmCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 32px;
+  position: relative;
+}
+
+.affirmNumber {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--cyan);
+  opacity: 0.35;
+  flex-shrink: 0;
+  min-width: 32px;
+  padding-top: 4px;
+  transition: all 0.4s var(--ease-out-expo);
+}
+
+.spotlightCard:hover .affirmNumber {
+  opacity: 1;
+  transform: scale(1.15);
+  text-shadow: 0 0 20px var(--cyan-glow);
+}
+
+.affirmText {
+  font-family: var(--font-arabic);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ---- Wellness ---- */
+.wellnessGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .wellnessGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+}
+
+.wellnessCard {
+  text-align: center;
+  padding: 36px 22px;
+}
+
+.wellnessIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 20px;
+  background: linear-gradient(135deg, rgba(94, 234, 212, 0.08), rgba(167, 139, 250, 0.06));
+  color: var(--cyan);
+  border: 1px solid rgba(94, 234, 212, 0.08);
+  box-shadow: 0 0 30px rgba(94, 234, 212, 0.04);
+  transition: all 0.5s var(--ease-out-expo);
+  position: relative;
+  overflow: hidden;
+}
+
+.wellnessIcon::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: conic-gradient(from 180deg, transparent, rgba(94, 234, 212, 0.1), transparent);
+  animation: iconSpin 6s linear infinite;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.spotlightCard:hover .wellnessIcon::before {
+  opacity: 1;
+}
+
+.spotlightCard:hover .wellnessIcon {
+  transform: scale(1.12) translateY(-3px);
+  box-shadow: 0 0 40px rgba(94, 234, 212, 0.08);
+  border-color: rgba(94, 234, 212, 0.15);
+}
+
+@keyframes iconSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.wellnessTitle {
+  font-family: var(--font-arabic);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-1);
+  margin: 0 0 8px 0;
+}
+
+.wellnessDesc {
+  font-family: var(--font-arabic);
+  font-size: 13px;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ---- Closing ---- */
+.closingSection {
+  margin-top: 64px;
+}
+
+.closingCard {
+  text-align: center;
+  padding: 64px 40px;
+  position: relative;
+}
+
+.closingCard::after {
+  content: "";
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, var(--violet-glow), transparent 60%);
+  opacity: 0.2;
+  pointer-events: none;
+  animation: violetOrbPulse 9s ease-in-out infinite;
+}
+
+@keyframes violetOrbPulse {
+  0%, 100% { opacity: 0.15; transform: translateX(-50%) scale(1); }
+  50% { opacity: 0.35; transform: translateX(-50%) scale(1.3); }
+}
+
+.closingText {
+  font-family: var(--font-arabic);
+  font-size: clamp(1.8rem, 4vw, 2.8rem);
+  font-weight: 700;
+  color: var(--text-1);
+  line-height: 1.5;
+  margin: 0 0 20px 0;
+  position: relative;
+  z-index: 1;
+  min-height: 1.6em;
+}
+
+.closingRef {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0.6;
+  position: relative;
+  z-index: 1;
+}
+
+/* ---- Kinetic Marquee ---- */
+.marqueeContainer {
+  position: relative;
+  overflow: hidden;
+  margin: 64px 0;
+  padding: 20px 0;
+  border-top: 1px solid var(--edge);
+  border-bottom: 1px solid var(--edge);
+  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+}
+
+.marqueeTrack {
+  display: flex;
+  gap: 56px;
+  width: max-content;
+  animation: marqueeScroll 35s linear infinite;
+}
+
+.marqueeItem {
+  font-family: var(--font-arabic);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-3);
+  white-space: nowrap;
+  opacity: 0.6;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.marqueeItem:hover {
+  opacity: 1;
+  color: var(--cyan);
+}
+
+.marqueeItem::before {
+  content: "•";
+  margin-right: 28px;
+  color: var(--cyan);
+  opacity: 0.3;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---- Scroll Reveal ---- */
+.reveal {
+  opacity: 0;
+  transform: translateY(48px) scale(0.96);
+  filter: blur(6px);
+  transition:
+    opacity 1s var(--ease-out-expo),
+    transform 1s var(--ease-out-expo),
+    filter 1s var(--ease-out-expo);
+}
+
+.revealVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+/* ---- Utility Keyframes ---- */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.01); }
+}
+
+/* ---- Breathing Ambient on Cards ---- */
+.ambientBreathe {
+  animation: breathe 6s ease-in-out infinite;
+}
+
+/* ---- Scrollbar ---- */
+.motivationRoot ::-webkit-scrollbar { width: 4px; }
+.motivationRoot ::-webkit-scrollbar-track { background: transparent; }
+.motivationRoot ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 4px; }
+.motivationRoot ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
+
+/* Hide default cursor on interactive elements inside */
+.motivationRoot button,
+.motivationRoot a {
+  cursor: none;
+}

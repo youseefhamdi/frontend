@@ -1,0 +1,8 @@
+{
+  "session_id": "e9805a41-b0ce-4842-9f41-6b414556907d",
+  "ended_at": "2026-05-10T15:56:42.263Z",
+  "reason": "prompt_input_exit",
+  "agents_spawned": 5,
+  "agents_completed": 5,
+  "modes_used": []
+}

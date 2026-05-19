@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head><title>File Input Test</title></head>
+<body style="background:#111;color:#fff;padding:40px;font-family:sans-serif">
+  <h2>Standalone File Input Test</h2>
+  <p>This file tests whether file inputs work at all on your browser.</p>
+  <input type="file" id="test" accept=".zip" />
+  <p id="result" style="color:#0f0;margin-top:20px"></p>
+  <script>
+    document.getElementById('test').addEventListener('change', function(e) {
+      var f = e.target.files[0];
+      document.getElementById('result').textContent = f ? 'SUCCESS: ' + f.name + ' (' + f.size + ' bytes)' : 'No file selected';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,948 @@
+.panel {
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background: #0a0a0a;
+  padding: 1.5rem;
+}
+
+.section-title {
+  margin-bottom: 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #c4a882;
+}
+
+.section-title-sm {
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #c4a882;
+}
+
+.badge {
+  border-radius: 9999px;
+  border-width: 1px;
+  padding: 0.25rem 0.75rem;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.badge-sm {
+  border-radius: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.interactive {
+  transition: all 200ms ease;
+}
+
+.interactive:hover {
+  transform: translateY(-1px);
+  opacity: 0.9;
+}
+
+.interactive:active {
+  transform: scale(0.98);
+}
+
+.interactive:active {
+  transform: scale(0.98);
+}
+
+/* ================================================================
+   Create Patient Form — Ultra Premium Dark v4
+   ================================================================ */
+
+/* ---- Root Animations ---- */
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(24px) scale(0.985); filter: blur(3px); }
+  to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+@keyframes cardReveal {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fieldReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes stepSlideIn {
+  from { opacity: 0; transform: translateX(30px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+@keyframes stepSlideOut {
+  from { opacity: 1; transform: translateX(0); }
+  to   { opacity: 0; transform: translateX(-30px); }
+}
+@keyframes shimmerSweep {
+  0%   { background-position: -300% 0; }
+  100% { background-position: 300% 0; }
+}
+@keyframes breathe {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(196,168,130,0); }
+  50%      { box-shadow: 0 0 24px 2px rgba(196,168,130,0.06); }
+}
+@keyframes scaleSpring {
+  0%   { transform: scale(0); opacity: 0; }
+  65%  { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes dotPulse {
+  0%, 100% { transform: scale(1); opacity: 0.6; }
+  50%      { transform: scale(1.4); opacity: 1; }
+}
+@keyframes ringPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(196,168,130,0.22); }
+  70%  { box-shadow: 0 0 0 8px rgba(196,168,130,0); }
+  100% { box-shadow: 0 0 0 0 rgba(196,168,130,0); }
+}
+@keyframes softFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-3px); }
+}
+@keyframes borderGlow {
+  0%, 100% { border-color: rgba(196,168,130,0.15); }
+  50%      { border-color: rgba(196,168,130,0.3); }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Page shell ---- */
+.newPatientShell {
+  position: relative;
+}
+.newPatientShell::before {
+  content: '';
+  position: fixed;
+  top: -20%;
+  right: -10%;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(196,168,130,0.03) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+.newPatientShell::after {
+  content: '';
+  position: fixed;
+  bottom: -10%;
+  left: -5%;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168,197,184,0.02) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Header block ---- */
+.npHeader {
+  animation: pageEnter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.npHeader h1 {
+  background: linear-gradient(135deg, #f0ece6 0%, #c9c3b8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ---- Progress bar ---- */
+.npProgressWrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.npProgressTrack {
+  flex: 1;
+  height: 3px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  overflow: hidden;
+  position: relative;
+}
+.npProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: #c4a882;
+  box-shadow: 0 0 10px rgba(196,168,130,0.25);
+  transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+}
+.npProgressFill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  background-size: 200% 100%;
+  animation: shimmerSweep 3s linear infinite;
+}
+.npProgressLabel {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  min-width: 2.75rem;
+  text-align: right;
+  transition: color 0.4s ease;
+  color: #555;
+}
+.npProgressLabel.active {
+  color: #c9c3b8;
+}
+
+/* ---- Stepper v4 ---- */
+.npStepper {
+  display: flex;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  position: relative;
+}
+.npStepperItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  position: relative;
+  cursor: pointer;
+}
+.npStepperItem:not(:last-child)::before {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  left: calc(50% + 1rem);
+  right: calc(-50% + 1rem);
+  height: 2px;
+  background: rgba(255,255,255,0.05);
+  border-radius: 999px;
+  z-index: 0;
+}
+.npStepperItem:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 1rem;
+  left: calc(50% + 1rem);
+  width: 0%;
+  height: 2px;
+  background: rgba(196,168,130,0.3);
+  border-radius: 999px;
+  z-index: 1;
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.npStepperItem.done:not(:last-child)::after {
+  width: calc(100% - 2rem);
+}
+.npStepperItem.done:not(:last-child)::after {
+  background: rgba(168,197,184,0.35);
+}
+.npStepperDot {
+  width: 2.125rem;
+  height: 2.125rem;
+  border-radius: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  border: 1.5px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.015);
+  color: #555;
+  transition: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  z-index: 2;
+}
+.npStepperItem.active .npStepperDot {
+  background: rgba(196,168,130,0.12);
+  border-color: rgba(196,168,130,0.3);
+  color: #c4a882;
+  box-shadow: 0 0 20px rgba(196,168,130,0.08), inset 0 1px 0 rgba(255,255,255,0.06);
+  transform: scale(1.12);
+  animation: ringPulse 2s ease-in-out infinite;
+}
+.npStepperItem.done .npStepperDot {
+  background: rgba(168,197,184,0.1);
+  border-color: rgba(168,197,184,0.3);
+  color: #a8c5b8;
+  box-shadow: 0 0 16px rgba(168,197,184,0.06);
+}
+.npStepperItem .npStepperDot svg {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.npStepperItem:hover .npStepperDot svg {
+  transform: scale(1.15);
+}
+.npStepperLabel {
+  font-size: 0.65rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #444;
+  white-space: nowrap;
+  transition: all 0.35s ease;
+}
+.npStepperItem.active .npStepperLabel {
+  color: #c4a882;
+}
+.npStepperItem.done .npStepperLabel {
+  color: #a8c5b8;
+}
+
+/* ---- Form Card v4 ---- */
+.npCard {
+  border-radius: 1.75rem;
+  border: 1px solid rgba(255,255,255,0.04);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(196,168,130,0.04) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 40% at 95% 95%, rgba(168,197,184,0.015) 0%, transparent 50%),
+    rgba(255,255,255,0.01);
+  padding: 2.25rem;
+  animation: cardReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  position: relative;
+  overflow: hidden;
+}
+.npCard::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 2rem; right: 2rem;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+}
+.npCard::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 1px 1px rgba(255,255,255,0.04);
+  pointer-events: none;
+}
+.npCard:hover {
+  border-color: rgba(196,168,130,0.1);
+  box-shadow: 0 24px 72px rgba(0,0,0,0.5), 0 0 0 1px rgba(196,168,130,0.04);
+  transform: translateY(-3px);
+}
+
+/* ---- Section Header v4 ---- */
+.npSectionHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  margin-bottom: 1.75rem;
+}
+.npSectionNum {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  background: rgba(196,168,130,0.08);
+  color: #c4a882;
+  border: 1px solid rgba(196,168,130,0.15);
+  box-shadow: 0 0 16px rgba(196,168,130,0.04), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.npSectionTitle {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #c9c3b8;
+}
+.npSectionLine {
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.06);
+  margin-left: 0.25rem;
+  position: relative;
+  overflow: hidden;
+}
+.npSectionLine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(196,168,130,0.12), transparent);
+  background-size: 300% 100%;
+  animation: shimmerSweep 5s linear infinite;
+}
+
+/* ---- Floating Label Field v4 ---- */
+.npField {
+  position: relative;
+  animation: fieldReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.npField input,
+.npField select,
+.npField textarea {
+  width: 100%;
+  padding: 1.15rem 1rem 1.15rem 1rem;
+  border-radius: 1rem;
+  border: 1.5px solid rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.01);
+  color: #f0f0f0;
+  font-size: 0.9rem;
+  font-weight: 400;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease, transform 0.2s ease;
+  line-height: 1.5;
+}
+.npField select {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  cursor: pointer;
+  padding-right: 2.75rem;
+  background: #111 !important;
+  background-color: #111 !important;
+  color: #f0f0f0 !important;
+}
+.npField select option,
+.npField select option:checked,
+.npField select option:hover {
+  background: #111 !important;
+  background-color: #111 !important;
+  color: #f0f0f0 !important;
+}
+.npField select:focus {
+  background: #111 !important;
+  background-color: #111 !important;
+  color: #f0f0f0 !important;
+}
+.npField textarea {
+  padding: 1.15rem;
+  resize: vertical;
+  min-height: 9rem;
+  line-height: 1.65;
+}
+.npField input:focus,
+.npField select:focus,
+.npField textarea:focus {
+  border-color: rgba(196,168,130,0.28);
+  background: rgba(255,255,255,0.025);
+  box-shadow: 0 0 0 4px rgba(196,168,130,0.05), 0 8px 32px rgba(0,0,0,0.3);
+  transform: translateY(-2px);
+}
+.npField input::placeholder,
+.npField textarea::placeholder {
+  color: transparent;
+}
+.npField .npLabel {
+  position: absolute;
+  left: 1rem;
+  top: 1.15rem;
+  font-size: 0.9rem;
+  color: #555;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  background: transparent;
+  padding: 0 0.3rem;
+  border-radius: 0.25rem;
+}
+.npField input:focus ~ .npLabel,
+.npField input:not(:placeholder-shown) ~ .npLabel,
+.npField select:focus ~ .npLabel,
+.npField select:valid ~ .npLabel,
+.npField textarea:focus ~ .npLabel,
+.npField textarea:not(:placeholder-shown) ~ .npLabel {
+  top: -0.55rem;
+  left: 0.75rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #c4a882;
+  background: #0c0c0c;
+}
+.npField .npIcon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.18;
+  pointer-events: none;
+  transition: opacity 0.3s ease, color 0.3s ease;
+}
+.npField input:focus ~ .npIcon,
+.npField select:focus ~ .npIcon {
+  opacity: 0.45;
+  color: #c4a882;
+}
+.npField .npCheck {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%) scale(0);
+  opacity: 0;
+  pointer-events: none;
+}
+.npField.filled .npCheck {
+  animation: scaleSpring 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.npField.filled input,
+.npField.filled select {
+  border-color: rgba(168,197,184,0.1);
+}
+.npField .npChevron {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0.25;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.npField select:focus ~ .npChevron {
+  opacity: 0.5;
+  transform: translateY(-50%) rotate(180deg);
+}
+
+/* ---- Clinical Tabs v4 ---- */
+.npTabs {
+  display: flex;
+  gap: 0.25rem;
+  padding: 0.375rem;
+  border-radius: 1.125rem;
+  background: rgba(255,255,255,0.015);
+  border: 1px solid rgba(255,255,255,0.04);
+  margin-bottom: 1.5rem;
+}
+.npTab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 0.5rem;
+  border-radius: 0.875rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #666;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  text-align: center;
+  white-space: nowrap;
+  position: relative;
+}
+.npTab:hover {
+  color: #aaa;
+  background: rgba(255,255,255,0.02);
+}
+.npTabActive {
+  color: #c9c3b8 !important;
+  background: rgba(196,168,130,0.08) !important;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.2), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.npTabDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  background: #3a3a3a;
+  transition: all 0.3s ease;
+  flex-shrink: 0;
+}
+.npTabActive .npTabDot {
+  background: #c4a882;
+  box-shadow: 0 0 8px rgba(196,168,130,0.4);
+}
+.npTab.hasValue .npTabDot {
+  background: #a8c5b8;
+}
+
+/* Tab content crossfade */
+.npTabContent {
+  animation: fieldReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---- Drop Zone v4 ---- */
+.npDrop {
+  border-radius: 1.5rem;
+  border: 2px dashed rgba(255,255,255,0.06);
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(196,168,130,0.02) 0%, transparent 70%),
+    rgba(255,255,255,0.005);
+  padding: 3.5rem 2rem;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.npDrop:hover {
+  border-color: rgba(196,168,130,0.18);
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(196,168,130,0.04) 0%, transparent 70%),
+    rgba(196,168,130,0.01);
+  transform: translateY(-1px);
+}
+.npDrop.dragOver {
+  border-color: rgba(196,168,130,0.35);
+  background:
+    radial-gradient(ellipse 60% 40% at 50% 50%, rgba(196,168,130,0.06) 0%, transparent 70%),
+    rgba(196,168,130,0.02);
+  transform: scale(1.01);
+}
+
+/* ---- Review Cards v4 ---- */
+.npRevCard {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.008);
+  padding: 1.25rem;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+.npRevCard::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 2px;
+  background: rgba(196,168,130,0.15);
+  border-radius: 999px;
+  transition: background 0.3s ease, width 0.3s ease;
+}
+.npRevCard:hover {
+  border-color: rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.012);
+}
+.npRevCard:hover::before {
+  background: rgba(196,168,130,0.25);
+  width: 3px;
+}
+.npRevTag {
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #555;
+  margin-bottom: 0.75rem;
+}
+.npRevValue {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #f0ece6;
+  line-height: 1.5;
+}
+.npRevSub {
+  font-size: 0.8rem;
+  color: #666;
+  margin-top: 0.25rem;
+}
+
+/* Clinical check item */
+.npCheckItem {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.005);
+  transition: all 0.25s ease;
+}
+.npCheckItem:hover {
+  background: rgba(255,255,255,0.01);
+  border-color: rgba(255,255,255,0.06);
+}
+.npCheckItem.yes {
+  border-color: rgba(168,197,184,0.1);
+  background: rgba(168,197,184,0.03);
+}
+
+/* ---- Create Hero v4 ---- */
+.npHero {
+  border-radius: 1.5rem;
+  border: 1px solid rgba(255,255,255,0.05);
+  background:
+    radial-gradient(ellipse 70% 50% at 50% 0%, rgba(196,168,130,0.04) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 90% 90%, rgba(168,197,184,0.02) 0%, transparent 50%),
+    rgba(255,255,255,0.005);
+  padding: 2.5rem 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  animation: breathe 4s ease-in-out infinite;
+}
+.npHero::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: rgba(196,168,130,0.1);
+}
+.npHeroValue { font-size: 1.5rem; font-weight: 700; color: #c9c3b8; }
+.npHeroLabel { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #555; margin-top: 0.25rem; }
+.npHeroDivider { width: 1px; background: rgba(255,255,255,0.06); flex-shrink: 0; }
+
+/* ---- Buttons v4 ---- */
+.npBtnPrimary {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.npBtnPrimary::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: inherit;
+  background: rgba(196,168,130,0.12);
+  filter: blur(14px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  z-index: -1;
+}
+.npBtnPrimary:hover::before {
+  opacity: 1;
+}
+.npBtnPrimary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(196,168,130,0.1);
+}
+.npBtnPrimary:active {
+  transform: scale(0.97) translateY(0);
+}
+.npBtnPrimary:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+.npBtnPrimary:disabled::before {
+  opacity: 0;
+}
+.npBtnSecondary {
+  transition: all 0.25s ease;
+}
+.npBtnSecondary:hover {
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.08);
+}
+
+/* ---- Error ---- */
+.npError {
+  animation: cardReveal 0.35s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ---- Back link ---- */
+.npBack {
+  transition: all 0.25s ease;
+}
+.npBack:hover {
+  background: rgba(255,255,255,0.03);
+  border-color: rgba(255,255,255,0.08);
+  transform: translateX(-2px);
+}
+
+/* ---- Saved indicator ---- */
+.npSaved {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  animation: fieldReveal 0.4s ease both;
+}
+
+/* ---- Stagger ---- */
+.npSt1 { animation-delay: 0ms; }
+.npSt2 { animation-delay: 80ms; }
+.npSt3 { animation-delay: 160ms; }
+.npSt4 { animation-delay: 240ms; }
+.npSt5 { animation-delay: 320ms; }
+.npSt6 { animation-delay: 400ms; }
+.npSt7 { animation-delay: 480ms; }
+
+/* ---- File Upload v5 ---- */
+.npDropLabel {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #c9c3b8;
+  margin-bottom: 0.25rem;
+}
+.npDropMeta {
+  font-size: 0.75rem;
+  color: #555;
+  margin-bottom: 1rem;
+}
+.npDropBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  justify-content: center;
+  margin-top: 0.75rem;
+}
+.npDropBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.015);
+  font-size: 0.6rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #666;
+}
+.npDropBadge.gold {
+  border-color: rgba(196,168,130,0.15);
+  background: rgba(196,168,130,0.04);
+  color: #c4a882;
+}
+.npFileList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.npFileItem {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.875rem;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.01);
+  transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: fieldReveal 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.npFileItem:hover {
+  background: rgba(196,168,130,0.025);
+  border-color: rgba(196,168,130,0.12);
+  transform: translateX(2px);
+}
+.npFileIcon {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 0.625rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(196,168,130,0.06);
+  border: 1px solid rgba(196,168,130,0.1);
+  color: #c4a882;
+}
+.npFileInfo {
+  flex: 1;
+  min-width: 0;
+}
+.npFileName {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #ddd;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.npFileSize {
+  font-size: 0.65rem;
+  color: #555;
+  margin-top: 0.1rem;
+}
+.npFileRemove {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.375rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+.npFileRemove:hover {
+  background: rgba(248,113,113,0.08);
+  color: #f87171;
+}
+.npFileCount {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin-top: 0.875rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #c4a882;
+}
+
+/* Review file grid */
+.npRevFiles {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
+}
+.npRevFile {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: rgba(255,255,255,0.01);
+}
+.npRevFileIcon {
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: rgba(196,168,130,0.05);
+  color: #c4a882;
+  font-size: 0.65rem;
+}
+.npRevFileName {
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: #bbb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Inline-style replacements ---- */
+.npCharCount { font-size: 0.7rem; margin-top: 0.75rem; margin-bottom: 0.75rem; color: #555; }
+.npSectionLabel { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #c4a882; margin-bottom: 0.5rem; }
+.npEmpty { color: #444; font-style: italic; }
+.npStatusFilled { color: #a8c5b8; }
+.npStatusEmpty { color: #444; }
+.npHeroValue { font-size: 1.5rem; font-weight: 700; color: #c9c3b8; }
+.npHeroLabel { font-size: 0.65rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: #555; margin-top: 0.25rem; }
+.npHeroDivider { width: 1px; background: rgba(255,255,255,0.06); flex-shrink: 0; }
+.npLetterSpaced { letter-spacing: 0.06em; }
+.npError { border-color: rgba(248,113,113,0.12) !important; background: rgba(248,113,113,0.02); }
+.npErrorBullet { color: #f87171; }
+.npErrorText { font-size: 0.875rem; color: #f87171; }
+.npRevMargin { margin-bottom: 0.75rem; }
+
+/* ---- Responsive ---- */
+@media (max-width: 640px) {
+  .npCard { padding: 1.5rem; border-radius: 1.25rem; }
+  .npStepper { display: none; }
+  .npTab { font-size: 0.6rem; padding: 0.55rem 0.25rem; gap: 0.3rem; }
+  .npField input, .npField select { font-size: 16px; }
+  .npHero { padding: 2rem 1.25rem; }
+  .npRevFiles { grid-template-columns: 1fr; }
+  .npRevCard { padding: 1rem; }
+}

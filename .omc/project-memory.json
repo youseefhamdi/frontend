@@ -1,0 +1,282 @@
+{
+  "version": "1.0.0",
+  "lastScanned": 1778381548465,
+  "projectRoot": "/home/elaref/grad_project/gidaAI_landing/frontend",
+  "techStack": {
+    "languages": [
+      {
+        "name": "JavaScript/TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "package.json"
+        ]
+      },
+      {
+        "name": "TypeScript",
+        "version": null,
+        "confidence": "high",
+        "markers": [
+          "tsconfig.json"
+        ]
+      }
+    ],
+    "frameworks": [
+      {
+        "name": "next",
+        "version": "16.2.4",
+        "category": "fullstack"
+      },
+      {
+        "name": "react",
+        "version": "19.2.4",
+        "category": "frontend"
+      },
+      {
+        "name": "react-dom",
+        "version": "19.2.4",
+        "category": "frontend"
+      }
+    ],
+    "packageManager": "npm",
+    "runtime": null
+  },
+  "build": {
+    "buildCommand": "npx tsc --noEmit 2>&1 | head -20",
+    "testCommand": null,
+    "lintCommand": "npm run lint",
+    "devCommand": "npm run dev",
+    "scripts": {
+      "dev": "next dev",
+      "build": "next build",
+      "start": "next start",
+      "lint": "eslint"
+    }
+  },
+  "conventions": {
+    "namingStyle": null,
+    "importStyle": null,
+    "testPattern": null,
+    "fileOrganization": "type-based"
+  },
+  "structure": {
+    "isMonorepo": false,
+    "workspaces": [],
+    "mainDirectories": [
+      "public",
+      "src"
+    ],
+    "gitBranches": null
+  },
+  "customNotes": [],
+  "directoryMap": {
+    "out": {
+      "path": "out",
+      "purpose": "Build output",
+      "fileCount": 15,
+      "lastAccessed": 1778381548454,
+      "keyFiles": [
+        "404.html",
+        "__next.__PAGE__.txt",
+        "__next._full.txt",
+        "__next._head.txt",
+        "__next._index.txt"
+      ]
+    },
+    "public": {
+      "path": "public",
+      "purpose": "Public files",
+      "fileCount": 7,
+      "lastAccessed": 1778381548455,
+      "keyFiles": [
+        "file.svg",
+        "globe.svg",
+        "icon.svg",
+        "next.svg",
+        "palestine-console-mark.svg"
+      ]
+    },
+    "src": {
+      "path": "src",
+      "purpose": "Source code",
+      "fileCount": 0,
+      "lastAccessed": 1778381548460,
+      "keyFiles": []
+    },
+    "src/app": {
+      "path": "src/app",
+      "purpose": "Application code",
+      "fileCount": 4,
+      "lastAccessed": 1778381548463,
+      "keyFiles": [
+        "globals.css",
+        "icon.svg",
+        "layout.tsx"
+      ]
+    },
+    "src/components": {
+      "path": "src/components",
+      "purpose": "UI components",
+      "fileCount": 1,
+      "lastAccessed": 1778381548463,
+      "keyFiles": [
+        "AuthGuard.tsx"
+      ]
+    },
+    "src/lib": {
+      "path": "src/lib",
+      "purpose": "Library code",
+      "fileCount": 7,
+      "lastAccessed": 1778381548463,
+      "keyFiles": [
+        "api-base.ts",
+        "auth-cookie.ts",
+        "dicom-wasm.ts"
+      ]
+    },
+    "src/types": {
+      "path": "src/types",
+      "purpose": "Type definitions",
+      "fileCount": 1,
+      "lastAccessed": 1778381548463,
+      "keyFiles": [
+        "dicom-wasm.d.ts"
+      ]
+    }
+  },
+  "hotPaths": [
+    {
+      "path": "src/app/dashboard/doctor/patient/[publicId]/PatientDetailClient.tsx",
+      "accessCount": 45,
+      "lastAccessed": 1778438414885,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/doctor/patient/new/NewPatientPage.tsx",
+      "accessCount": 40,
+      "lastAccessed": 1778441074777,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/doctor/patient/[publicId]/PatientDetailClient.css",
+      "accessCount": 25,
+      "lastAccessed": 1778438461447,
+      "type": "file"
+    },
+    {
+      "path": "src/components/AuthGuard.tsx",
+      "accessCount": 9,
+      "lastAccessed": 1778438607114,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/doctor/components/AppShell.tsx",
+      "accessCount": 7,
+      "lastAccessed": 1778405689620,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/doctor-api.ts",
+      "accessCount": 7,
+      "lastAccessed": 1778414182150,
+      "type": "file"
+    },
+    {
+      "path": "next.config.ts",
+      "accessCount": 7,
+      "lastAccessed": 1778440969173,
+      "type": "file"
+    },
+    {
+      "path": "src/app/globals.css",
+      "accessCount": 6,
+      "lastAccessed": 1778438607045,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/doctor/page.tsx",
+      "accessCount": 5,
+      "lastAccessed": 1778405458606,
+      "type": "file"
+    },
+    {
+      "path": "src/app/login/doctor/page.tsx",
+      "accessCount": 5,
+      "lastAccessed": 1778405865873,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/doctor/layout.tsx",
+      "accessCount": 5,
+      "lastAccessed": 1778438518392,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/doctor/patient/[publicId]/page.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1778424438331,
+      "type": "file"
+    },
+    {
+      "path": "src/app/layout.tsx",
+      "accessCount": 3,
+      "lastAccessed": 1778438734600,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/doctor/patient/[publicId]/layout.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1778406553716,
+      "type": "file"
+    },
+    {
+      "path": "package.json",
+      "accessCount": 2,
+      "lastAccessed": 1778438293590,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/doctor/patient/new/page.tsx",
+      "accessCount": 2,
+      "lastAccessed": 1778438350941,
+      "type": "file"
+    },
+    {
+      "path": "test-cases/case-01-liver-tumor-male.md",
+      "accessCount": 1,
+      "lastAccessed": 1778395421025,
+      "type": "file"
+    },
+    {
+      "path": "middleware.ts",
+      "accessCount": 1,
+      "lastAccessed": 1778405542934,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/auth-cookie.ts",
+      "accessCount": 1,
+      "lastAccessed": 1778405616393,
+      "type": "file"
+    },
+    {
+      "path": "src/app/login/patient/page.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778405967769,
+      "type": "file"
+    },
+    {
+      "path": "src/lib/api-base.ts",
+      "accessCount": 1,
+      "lastAccessed": 1778413154869,
+      "type": "file"
+    },
+    {
+      "path": "src/app/dashboard/doctor/components/FileUploadZone.tsx",
+      "accessCount": 1,
+      "lastAccessed": 1778438414446,
+      "type": "file"
+    }
+  ],
+  "userDirectives": []
+}

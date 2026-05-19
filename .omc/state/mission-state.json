@@ -1,0 +1,133 @@
+{
+  "updatedAt": "2026-05-10T19:27:41.607Z",
+  "missions": [
+    {
+      "id": "session:3f3026bb-270e-4d16-a5b6-f5c1c824ccda:none",
+      "source": "session",
+      "name": "none",
+      "objective": "Session mission",
+      "createdAt": "2026-05-09T12:49:05.979Z",
+      "updatedAt": "2026-05-10T10:02:37.238Z",
+      "status": "done",
+      "workerCount": 5,
+      "taskCounts": {
+        "total": 5,
+        "pending": 0,
+        "blocked": 0,
+        "inProgress": 0,
+        "completed": 5,
+        "failed": 0
+      },
+      "agents": [
+        {
+          "name": "everything-claude-code:code-explorer:a248a15",
+          "role": "everything-claude-code:code-explorer",
+          "ownership": "a248a150ed0fe8f07",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-05-10T10:02:37.238Z"
+        },
+        {
+          "name": "everything-claude-code:architect:a7bfde9",
+          "role": "everything-claude-code:architect",
+          "ownership": "a7bfde99fb6bfc7d4",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-05-09T15:13:21.233Z"
+        },
+        {
+          "name": "everything-claude-code:security-reviewer:a837232",
+          "role": "everything-claude-code:security-reviewer",
+          "ownership": "a8372324aedb0f1de",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-05-09T15:12:28.366Z"
+        },
+        {
+          "name": "everything-claude-code:code-reviewer:ac46f8a",
+          "role": "everything-claude-code:code-reviewer",
+          "ownership": "ac46f8a364004cdc1",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-05-09T15:14:39.413Z"
+        },
+        {
+          "name": "Explore:a6ae138",
+          "role": "Explore",
+          "ownership": "a6ae138246a193bdd",
+          "status": "done",
+          "currentStep": null,
+          "latestUpdate": "completed",
+          "completedSummary": null,
+          "updatedAt": "2026-05-09T15:34:51.655Z"
+        }
+      ],
+      "timeline": [
+        {
+          "id": "session-stop:a7bfde99fb6bfc7d4:2026-05-09T15:13:21.233Z",
+          "at": "2026-05-09T15:13:21.233Z",
+          "kind": "completion",
+          "agent": "everything-claude-code:architect:a7bfde9",
+          "detail": "completed",
+          "sourceKey": "session-stop:a7bfde99fb6bfc7d4"
+        },
+        {
+          "id": "session-stop:ac46f8a364004cdc1:2026-05-09T15:14:39.413Z",
+          "at": "2026-05-09T15:14:39.413Z",
+          "kind": "completion",
+          "agent": "everything-claude-code:code-reviewer:ac46f8a",
+          "detail": "completed",
+          "sourceKey": "session-stop:ac46f8a364004cdc1"
+        },
+        {
+          "id": "session-start:a6ae138246a193bdd:2026-05-09T15:33:45.446Z",
+          "at": "2026-05-09T15:33:45.446Z",
+          "kind": "update",
+          "agent": "Explore:a6ae138",
+          "detail": "started Explore:a6ae138",
+          "sourceKey": "session-start:a6ae138246a193bdd"
+        },
+        {
+          "id": "session-stop:a6ae138246a193bdd:2026-05-09T15:34:51.655Z",
+          "at": "2026-05-09T15:34:51.655Z",
+          "kind": "completion",
+          "agent": "Explore:a6ae138",
+          "detail": "completed",
+          "sourceKey": "session-stop:a6ae138246a193bdd"
+        },
+        {
+          "id": "session-stop:ac685deba812d876f:2026-05-10T02:08:46.286Z",
+          "at": "2026-05-10T02:08:46.286Z",
+          "kind": "completion",
+          "agent": "everything-claude-code:code-explorer:a248a15",
+          "detail": "completed",
+          "sourceKey": "session-stop:ac685deba812d876f"
+        },
+        {
+          "id": "session-stop:a5a975cda054d56ba:2026-05-10T06:34:20.673Z",
+          "at": "2026-05-10T06:34:20.673Z",
+          "kind": "completion",
+          "agent": "everything-claude-code:code-explorer:a248a15",
+          "detail": "completed",
+          "sourceKey": "session-stop:a5a975cda054d56ba"
+        },
+        {
+          "id": "session-stop:a6776a7e84d654ae9:2026-05-10T10:02:37.238Z",
+          "at": "2026-05-10T10:02:37.238Z",
+          "kind": "completion",
+          "agent": "everything-claude-code:code-explorer:a248a15",
+          "detail": "completed",
+          "sourceKey": "session-stop:a6776a7e84d654ae9"
+        }
+      ]
+    }
+  ]
+}

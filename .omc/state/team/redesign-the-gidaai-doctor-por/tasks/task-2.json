@@ -1,0 +1,15 @@
+{
+  "id": "2",
+  "subject": "Worker 2: Redesign the GidaAI Doctor Portal UI to a premium obsidian surgical ae",
+  "description": "Redesign the GidaAI Doctor Portal UI to a premium obsidian surgical aesthetic. Working directory: /home/elaref/grad_project/gidaAI_landing/frontend.\n\nEach worker tackles one exclusive area (no file overlap):\n\nWORKER 1 — OverviewPanel (src/app/dashboard/doctor/components/OverviewPanel.tsx):\n- Premium dark data cards with subtle glass borders\n- Animated stat counters, radial progress for completeness\n- Premium chart-like visuals for patient distribution\n- Hover shine/glow layers on cards\n- Use only Tailwind utility classes (no CSS module modifications)\n\nWORKER 2 — PatientsPanel (src/app/dashboard/doctor/components/PatientsPanel.tsx):\n- Redesign patient table to premium data-grid\n- Row hover effects with color glow, status chips with icons\n- Premium search/filter bar styling\n- Use Tailwind utility classes\n\nWORKER 3 — TasksPanel (src/app/dashboard/doctor/components/TasksPanel.tsx):\n- Convert to premium surgical timeline / Kanban hybrid\n- Each task stage as a premium card with status indicators\n- Subtle animations on task completion/transition\n- Use Tailwind utility classes\n\nWORKER 4 — Chat Message Area (src/app/dashboard/doctor/page.tsx lines 520-600):\n- Redesign the message bubbles to premium glassmorphism\n- Typing indicator with staggered dot animation\n- Empty state with premium animated icon\n- Message avatars with colored rings, timestamps styled beautifully\n- Edit only the chat messages section of page.tsx, nothing else\n- Wrap all inline styles with proper Tailwind classes where possible\n\nWORKER 5 — Global CSS Refinement (src/app/dashboard/doctor/doctor-portal.module.css):\n- Add premium scroll-driven animations (scroll-timeline / @property)\n- Add surgical-grade micro-interactions (button press states, card lifts)\n- Add ambient background noise / texture\n- Add premium focus rings with liquid gold tint\n- Clean unused styles, consolidate duplicate rules\n- Keep all existing CSS custom properties intact\n\nCRITICAL RULES:\n- All changes must use Tailwind CSS utility classes from components (page.tsx for worker 4)\n- Only Worker 5 touches the .css file\n- Each worker must ensure the build compiles: npx next build in /home/elaref/grad_project/gidaAI_landing/frontend\n- Coordinate in /tmp/team-doctor-ui/ for shared notes on design tokens\n- Premium aesthetic: Obsidian (#0a0a0e) + Liquid Gold (#c8a96e) + Surgical Precision (no blur, crisp edges, deliberate spacing)\n\nReport back when done. --cwd /home/elaref/grad_project/gidaAI_landing/frontend",
+  "status": "pending",
+  "owner": null,
+  "result": null,
+  "delegation": {
+    "mode": "auto",
+    "required_parallel_probe": true,
+    "skip_allowed_reason_required": true,
+    "child_report_format": "bullets"
+  },
+  "created_at": "2026-05-08T19:00:15.173Z"
+}

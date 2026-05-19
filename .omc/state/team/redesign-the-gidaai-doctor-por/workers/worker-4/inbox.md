@@ -1,0 +1,8 @@
+# Shutdown Request
+
+All tasks are complete. Please wrap up and respond with a shutdown acknowledgement.
+
+Write your ack to: .omc/state/team/redesign-the-gidaai-doctor-por/workers/worker-4/shutdown-ack.json
+Format: {"status":"accept","reason":"ok","updated_at":"<iso>"}
+
+Then exit your session.
